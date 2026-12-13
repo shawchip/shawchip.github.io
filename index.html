@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>chip's website</title>
+  <link rel="icon" type="image/png" href="images/awesomeface.png">
+
+  <!-- Font, icons and the M3E library -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@m3e/web@2.13.7/dist/all.min.js"></script>
+
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: #fff8f6;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      html {
+        background: #1a110f;
+      }
+    }
+
+    /* Loading spinner, shown until M3E is ready */
+    body:not(.ready) m3e-theme {
+      visibility: hidden;
+    }
+
+    .loader {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      background: #fff8f6;
+      color: #231a16;
+      transition: opacity .4s, visibility .4s;
+    }
+
+    .spinner {
+      width: 48px;
+      height: 48px;
+      border: 5px solid #8f4c3440;
+      border-top-color: #8f4c34;
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
+    }
+
+    .loader span {
+      opacity: 0;
+      transition: opacity .2s;
+    }
+
+    .fonts .loader span {
+      opacity: 1;
+    }
+
+    .ready .loader {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .loader {
+        background: #1a110f;
+        color: #f1dfd9;
+      }
+    }
+
+    @keyframes spin {
+      to {
+        rotate: 360deg;
+      }
+    }
+
+    body {
+      margin: 0;
+      font-family: "Google Sans", system-ui, sans-serif;
+    }
+
+    /* Hide the language that isn't selected */
+    html[lang="ru"] [lang="en"],
+    html[lang="en"] [lang="ru"] {
+      display: none;
+    }
+
+    .page {
+      position: relative;
+      min-height: 100vh;
+      padding: 64px 16px 16px;
+      background: var(--md-sys-color-surface);
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .toolbar {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .swatch {
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border: 3px solid transparent;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: border-radius .3s, transform .3s;
+    }
+
+    .swatch:hover {
+      transform: scale(1.1);
+    }
+
+    .swatch[aria-pressed="true"] {
+      border-color: var(--md-sys-color-on-surface);
+      border-radius: 10px;
+    }
+
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    section {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+      padding: 24px;
+      border-radius: 28px;
+      background: var(--md-sys-color-surface-container);
+    }
+
+    .center {
+      justify-items: center;
+      text-align: center;
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: stretch;
+      gap: 12px;
+    }
+
+    .row > section {
+      width: 228px;
+      align-content: space-between;
+    }
+
+    h1 {
+      margin: 16px 0;
+      font-size: clamp(36px, 8vw, 64px);
+      line-height: 1.05;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 24px;
+    }
+
+    p {
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    a {
+      color: var(--md-sys-color-primary);
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .pop {
+      border-radius: 16px;
+      cursor: pointer;
+      transition: transform .42s cubic-bezier(.42,1.67,.21,.9), box-shadow .3s;
+    }
+
+    .pop:hover {
+      position: relative;
+      z-index: 1;
+      transform: scale(1.35);
+      box-shadow: 0 12px 28px rgb(0 0 0 / .35);
+    }
+
+    .has-help {
+      position: relative;
+    }
+
+    .help {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      display: flex;
+      z-index: 2;
+    }
+
+    .has-help > h2 {
+      line-height: 40px;
+      padding: 0 48px;
+    }
+
+    m3e-expansion-panel {
+      --m3e-expansion-panel-shape: 28px;
+      --m3e-expansion-panel-open-shape: 28px;
+    }
+
+    .credits {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .credits h3 {
+      margin: 0 0 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="loader" role="status">
+    <div class="spinner"></div>
+    <span lang="en">Loading libs…</span>
+    <span lang="ru">Загрузка библиотек…</span>
+  </div>
+  <m3e-theme id="theme" color="#8f4c34" scheme="auto" motion="expressive">
+    <div class="page">
+      <div class="toolbar">
+        <button class="swatch" type="button" data-color="#8f4c34" style="background:#8f4c34" aria-label="Rust"></button>
+        <button class="swatch" type="button" data-color="#386a20" style="background:#386a20" aria-label="Green"></button>
+        <button class="swatch" type="button" data-color="#0061a4" style="background:#0061a4" aria-label="Blue"></button>
+        <button class="swatch" type="button" data-color="#8839ef" style="background:#8839ef" aria-label="Mauve"></button>
+        <button class="swatch" type="button" data-color="#b3265e" style="background:#b3265e" aria-label="Pink"></button>
+        <m3e-button id="lang" variant="tonal">Русский</m3e-button>
+      </div>
+      <main>
+        <h1><span lang="en">chip's website</span><span lang="ru">Сайт chip</span></h1>
+        <p lang="en">For now, there are only some edited resourcepacks for Minecraft 1.8.9. (OneClient specifically)</p>
+        <p lang="ru">Пока здесь только несколько изменённых ресурспаков для Minecraft 1.8.9 (в первую очередь для OneClient).</p>
+        <p lang="en">There will be hopefully <strong>more</strong> stuff in the future.</p>
+        <p lang="ru">Надеюсь, в будущем здесь появится <strong>больше</strong> всего.</p>
+
+        <section class="center has-help">
+          <div class="help">
+            <m3e-icon-button id="pack-help" aria-label="About these packs">
+              <m3e-icon name="help"></m3e-icon>
+            </m3e-icon-button>
+            <m3e-rich-tooltip for="pack-help">
+              <span slot="subhead"><span lang="en">About these packs</span><span lang="ru">Об этих паках</span></span>
+              <span lang="en">1.8.9's font doesn't support non latin letters, they appear as thin unicode letters that look off among the normal latin letters. These resourcepacks aim to improve the experience for players that use non latin alphabets.<br>
+              Recommended to use with <a href="https://modrinth.com/mod/argentum">Argentum</a> on Ornithe 1.8.9 for proper text shadows.</span>
+              <span lang="ru">Шрифт в 1.8.9 плохо поддерживает нелатинские буквы: они отображаются тонким юникодным шрифтом и выбиваются на фоне латиницы. Эти паки это исправляют.<br>
+              Для правильной тени текста рекомендуется <a href="https://modrinth.com/mod/argentum">Argentum</a> на Ornithe 1.8.9.</span>
+            </m3e-rich-tooltip>
+          </div>
+
+          <h2><span lang="en">Minecraft 1.8.9 resourcepacks</span><span lang="ru">Ресурспаки для 1.8.9</span></h2>
+          <div class="row">
+            <section class="center">
+              <img class="pop" src="images/default.png" alt="Default" width="180">
+              <p><span lang="en">Default</span><span lang="ru">Стандартный</span></p>
+              <m3e-button variant="filled"><span lang="en">Download</span><span lang="ru">Скачать</span></m3e-button>
+            </section>
+            <section class="center">
+              <img class="pop" src="images/rounded.png" alt="Rounded" width="180">
+              <p><span lang="en">Rounded</span><span lang="ru">Скруглённый</span></p>
+              <m3e-button variant="filled"><span lang="en">Download</span><span lang="ru">Скачать</span></m3e-button>
+            </section>
+            <section class="center">
+              <img class="pop" src="images/rounded-gradient.png" alt="Rounded with gradient" width="180">
+              <p><span lang="en">Rounded w/ gradient</span><span lang="ru">Скруглённый с градиентом</span></p>
+              <m3e-button variant="filled"><span lang="en">Download</span><span lang="ru">Скачать</span></m3e-button>
+            </section>
+          </div>
+        </section>
+
+        <m3e-expansion-panel>
+          <span slot="header"><span lang="en">Credits</span><span lang="ru">Авторы</span></span>
+          <div class="credits">
+            <div>
+              <h3><span lang="en">Default</span><span lang="ru">Стандартный</span></h3>
+              <p><span lang="en">Font from Minecraft 26.3, © Mojang AB.</span><span lang="ru">Шрифт из Minecraft 26.3, © Mojang AB.</span></p>
+            </div>
+            <div>
+              <h3><span lang="en">Rounded</span><span lang="ru">Скруглённый</span></h3>
+              <p><span lang="en">By</span><span lang="ru">Автор:</span> <a href="https://koshk.sbs/koshkbench/">koshk</a></p>
+            </div>
+            <div>
+              <h3><span lang="en">Rounded w/ gradient</span><span lang="ru">Скруглённый с градиентом</span></h3>
+              <p lang="en">Base latin font from <a href="https://www.youtube.com/@Looshy">looshy</a>'s fat cat resourcepack.</p>
+              <p lang="ru">Латинский шрифт из ресурспака fat cat от <a href="https://www.youtube.com/@Looshy">looshy</a>.</p>
+              <p lang="en">Non latin font by <a href="https://koshk.sbs/koshkbench/">koshk</a>, edited to have a slight gradient to match the fat cat's font by chip.</p>
+              <p lang="ru">Нелатинский шрифт от <a href="https://koshk.sbs/koshkbench/">koshk</a>; chip добавил лёгкий градиент под стиль fat cat.</p>
+            </div>
+          </div>
+          <p><small><span lang="en">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</span><span lang="ru">Неофициальный продукт Minecraft. Не одобрен Mojang или Microsoft и не связан с ними.</span></small></p>
+        </m3e-expansion-panel>
+      </main>
+    </div>
+  </m3e-theme>
+
+  <script>
+    const button = document.getElementById('lang');
+
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      button.textContent = lang === 'ru' ? 'English' : 'Русский';
+    }
+
+    let saved;
+    try { saved = localStorage.getItem('lang'); } catch {}
+    setLang(saved || (navigator.language.startsWith('en') ? 'en' : 'ru'));
+
+    // Fade in and slide up, one after another
+    function animateIn() {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      document.querySelectorAll('.toolbar, main > *, .has-help > h2, .row > section').forEach((el, i) => {
+        el.animate(
+          [{ opacity: 0, translate: '0 24px' }, { opacity: 1, translate: '0 0' }],
+          { duration: 500, delay: i * 60, easing: 'cubic-bezier(.2, 0, 0, 1)', fill: 'backwards' }
+        );
+      });
+    }
+    // Show the page once M3E has loaded (or after 4 seconds if it can't)
+    function showPage() {
+      if (document.body.classList.contains('ready')) return;
+      document.body.classList.add('ready');
+      animateIn();
+    }
+    // Show the loading text only once its font has arrived
+    const fontsReady = Promise.all([
+      document.fonts.load('400 1em "Google Sans"', 'AaПр'),
+      document.fonts.load('600 1em "Google Sans"', 'AaПр'),
+      document.fonts.load('700 1em "Google Sans"', 'AaПр'),
+      document.fonts.load('24px "Material Symbols Outlined"')
+    ]).catch(() => {});
+    fontsReady.then(() => document.body.classList.add('fonts'));
+
+    Promise.all([fontsReady, customElements.whenDefined('m3e-theme')])
+      .then(() => requestAnimationFrame(showPage));
+    setTimeout(showPage, 4000);
+
+    // Color options
+    const theme = document.getElementById('theme');
+    const swatches = document.querySelectorAll('.swatch');
+
+    function setColor(color) {
+      theme.setAttribute('color', color);
+      swatches.forEach(s => s.setAttribute('aria-pressed', s.dataset.color === color));
+    }
+
+    let savedColor;
+    try { savedColor = localStorage.getItem('color'); } catch {}
+    setColor(savedColor || '#8f4c34');
+
+    swatches.forEach(s => s.addEventListener('click', () => {
+      setColor(s.dataset.color);
+      try { localStorage.setItem('color', s.dataset.color); } catch {}
+    }));
+
+    button.addEventListener('click', () => {
+      setLang(document.documentElement.lang === 'ru' ? 'en' : 'ru');
+      try { localStorage.setItem('lang', document.documentElement.lang); } catch {}
+      animateIn();
+    });
+  </script>
+</body>
+</html>
