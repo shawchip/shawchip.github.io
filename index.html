@@ -238,6 +238,39 @@
     .credits h3 {
       margin: 0 0 4px;
     }
+
+    .shapes {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;   /* clicks pass through */
+    }
+
+    .shapes m3e-shape {
+      position: absolute;
+      --m3e-shape-size: clamp(140px, 30vw, 320px);
+      --m3e-shape-container-color: var(--md-sys-color-primary);
+      opacity: .12;
+      animation: turn 30s linear infinite;
+    }
+
+    .shapes m3e-shape:nth-child(1) { top: -60px;   left: -60px; }
+    .shapes m3e-shape:nth-child(2) { top: 30%;     right: -90px; animation-duration: 45s; animation-direction: reverse; }
+    .shapes m3e-shape:nth-child(3) { bottom: -70px; left: 8%;    animation-duration: 38s; }
+    .shapes m3e-shape:nth-child(4) { bottom: 25%;   right: 30%;  animation-duration: 55s; animation-direction: reverse; }
+
+    /* keep the content above the shapes */
+    main { position: relative; z-index: 1; }
+    .toolbar { z-index: 2; }
+
+    @keyframes turn {
+      to { rotate: 360deg; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .shapes m3e-shape { animation: none; }
+    }
+
   </style>
 </head>
 <body>
@@ -248,6 +281,14 @@
   </div>
   <m3e-theme id="theme" color="#8f4c34" scheme="auto" motion="expressive">
     <div class="page">
+
+      <div class="shapes" aria-hidden="true">
+        <m3e-shape name="9-sided-cookie"></m3e-shape>
+        <m3e-shape name="8-leaf-clover"></m3e-shape>
+        <m3e-shape name="sunny"></m3e-shape>
+        <m3e-shape name="soft-burst"></m3e-shape>
+      </div>
+
       <div class="toolbar">
         <button class="swatch" type="button" data-color="#8f4c34" style="background:#8f4c34" aria-label="Rust"></button>
         <button class="swatch" type="button" data-color="#386a20" style="background:#386a20" aria-label="Green"></button>
@@ -258,10 +299,8 @@
       </div>
       <main>
         <h1><span lang="en">chip's website</span><span lang="ru">Сайт chip</span></h1>
-        <p lang="en">For now, there are only some edited resourcepacks for Minecraft 1.8.9. (OneClient specifically)</p>
-        <p lang="ru">Пока здесь только несколько изменённых ресурспаков для Minecraft 1.8.9 (в первую очередь для OneClient).</p>
-        <p lang="en">There will be hopefully <strong>more</strong> stuff in the future.</p>
-        <p lang="ru">Надеюсь, в будущем здесь появится <strong>больше</strong> всего.</p>
+        <p lang="en">For now, there are only some edited resourcepacks for Minecraft 1.8.9. (OneClient specifically)<br/>There will be hopefully <strong>more</strong> stuff in the future.</p>
+        <p lang="ru">Пока здесь только несколько изменённых ресурспаков для Minecraft 1.8.9 (для OneClient).<br/>Надеюсь, в будущем здесь появится <strong>больше</strong> всего.</p>
 
         <section class="center has-help">
           <div class="help">
@@ -282,17 +321,17 @@
             <section class="center">
               <img class="pop" src="images/default.png" alt="Default" width="180">
               <p><span lang="en">Default</span><span lang="ru">Стандартный</span></p>
-              <m3e-button variant="filled"><span lang="en">Download</span><span lang="ru">Скачать</span></m3e-button>
+              <m3e-button variant="filled" href="https://www.github.com/shawchip/shawchip.github.io/resourcepacks/default.zip"><span lang="en">Download</span><span lang="ru">Скачать</span></m3e-button>
             </section>
             <section class="center">
               <img class="pop" src="images/rounded.png" alt="Rounded" width="180">
               <p><span lang="en">Rounded</span><span lang="ru">Скруглённый</span></p>
-              <m3e-button variant="filled"><span lang="en">Download</span><span lang="ru">Скачать</span></m3e-button>
+              <m3e-button variant="filled" href="https://www.github.com/shawchip/shawchip.github.io/resourcepacks/rounded.zip"><span lang="en">Download</span><span lang="ru">Скачать</span></m3e-button>
             </section>
             <section class="center">
               <img class="pop" src="images/rounded-gradient.png" alt="Rounded with gradient" width="180">
               <p><span lang="en">Rounded w/ gradient</span><span lang="ru">Скруглённый с градиентом</span></p>
-              <m3e-button variant="filled"><span lang="en">Download</span><span lang="ru">Скачать</span></m3e-button>
+              <m3e-button variant="filled" href="https://www.github.com/shawchip/shawchip.github.io/resourcepacks/rounded-gradient.zip"><span lang="en">Download</span><span lang="ru">Скачать</span></m3e-button>
             </section>
           </div>
         </section>
